@@ -1,124 +1,100 @@
----
-title: 怎么写文章并发布
+﻿---
+title: 鎬庝箞鍐欐枃绔犲苟鍙戝竷
 published: 2026-11-01
-description: 给自己用的操作手册——新增一篇文章、改配置、上线的完整步骤。
-aiPolished: false
+description: 缁欒嚜宸辩敤鐨勬搷浣滄墜鍐屸€斺€旀柊澧炰竴绡囨枃绔犮€佹敼閰嶇疆銆佷笂绾跨殑瀹屾暣姝ラ銆?aiPolished: false
 image: /assets/images/wallpaper/darknight-night-mobile.webp
 imageColor: "#191f38"
-tags: [随笔记录, 搭建]
-category: 搭建
+tags: [闅忕瑪璁板綍, 鎼缓]
+category: 鎼缓
 draft: false
 lang: zh-CN
 author: darknight
 licenseName: CC BY-NC-SA 4.0
 licenseUrl: https://creativecommons.org/licenses/by-nc-sa/4.0/
-comment: false
+comment: true
 ---
 
-以后忘了就查这篇。核心只有一句：**在本地改文件，然后 `npm run deploy:cf` 上线。**
+浠ュ悗蹇樹簡灏辨煡杩欑瘒銆傛牳蹇冨彧鏈変竴鍙ワ細**鍦ㄦ湰鍦版敼鏂囦欢锛岀劧鍚?`npm run deploy:cf` 涓婄嚎銆?*
 
-域名走 Cloudflare Pages，只有这一条链路。服务器那份已经在 2026-11-02 下掉了，仓库改成推 GitHub 存档。
+鍩熷悕璧?Cloudflare Pages锛屽彧鏈夎繖涓€鏉￠摼璺€傛湇鍔″櫒閭ｄ唤宸茬粡鍦?2026-11-02 涓嬫帀浜嗭紝浠撳簱鏀规垚鎺?GitHub 瀛樻。銆?
+## 鍑嗗宸ヤ綔
 
-## 准备工作
-
-博客源码在本地 `D:\服务器测试\blog`。远程仓库在 GitHub：
-
+鍗氬婧愮爜鍦ㄦ湰鍦?`D:\鏈嶅姟鍣ㄦ祴璇昞blog`銆傝繙绋嬩粨搴撳湪 GitHub锛?
 ```bash
-cd /d/服务器测试/blog
+cd /d/鏈嶅姟鍣ㄦ祴璇?blog
 git remote -v
 # origin  https://github.com/0sleepingdragon0/darknightBlog.git (push)
 ```
 
-如果显示的是这个，直接往下走。
-
-## 写一篇新文章
+濡傛灉鏄剧ず鐨勬槸杩欎釜锛岀洿鎺ュ線涓嬭蛋銆?
+## 鍐欎竴绡囨柊鏂囩珷
 
 ```bash
-cd /d/服务器测试/blog
+cd /d/鏈嶅姟鍣ㄦ祴璇?blog
 corepack pnpm new-post my-first-note
 ```
 
-会在 `src/content/posts/` 下生成一个带 frontmatter 模板的 `my-first-note.md`。文件名就是文章网址：`posts/my-first-note`。
-
-> 用英文小写加连字符做文件名，别用中文和空格——URL 里中文会被转义成一长串 `%XX`，不好分享。
-
-## frontmatter 怎么写
-
+浼氬湪 `src/content/posts/` 涓嬬敓鎴愪竴涓甫 frontmatter 妯℃澘鐨?`my-first-note.md`銆傛枃浠跺悕灏辨槸鏂囩珷缃戝潃锛歚posts/my-first-note`銆?
+> 鐢ㄨ嫳鏂囧皬鍐欏姞杩炲瓧绗﹀仛鏂囦欢鍚嶏紝鍒敤涓枃鍜岀┖鏍尖€斺€擴RL 閲屼腑鏂囦細琚浆涔夋垚涓€闀夸覆 `%XX`锛屼笉濂藉垎浜€?
+## frontmatter 鎬庝箞鍐?
 ```yaml
 ---
-title: 文章标题
+title: 鏂囩珷鏍囬
 published: 2026-11-02
-description: 摘要，会出现在列表页和搜索结果的分享卡片里
-aiPolished: false          # 不是 AI 润色过的就填 false，否则文章顶部会有提示
-image: /assets/images/wallpaper/darknight-rain.webp   # 封面图，留空则不显示
-tags: [机器学习]
-category: 技术笔记
-draft: false               # true = 只存在本地，不发布
-pinned: false              # true = 首页置顶
+description: 鎽樿锛屼細鍑虹幇鍦ㄥ垪琛ㄩ〉鍜屾悳绱㈢粨鏋滅殑鍒嗕韩鍗＄墖閲?aiPolished: false          # 涓嶆槸 AI 娑﹁壊杩囩殑灏卞～ false锛屽惁鍒欐枃绔犻《閮ㄤ細鏈夋彁绀?image: /assets/images/wallpaper/darknight-rain.webp   # 灏侀潰鍥撅紝鐣欑┖鍒欎笉鏄剧ず
+tags: [鏈哄櫒瀛︿範]
+category: 鎶€鏈瑪璁?draft: false               # true = 鍙瓨鍦ㄦ湰鍦帮紝涓嶅彂甯?pinned: false              # true = 棣栭〉缃《
 lang: zh-CN
 ---
 ```
 
-只有 `title` 和 `published` 必填，其它都有默认值。
-
-写完正文提交，然后部署。
-
-## 发布
+鍙湁 `title` 鍜?`published` 蹇呭～锛屽叾瀹冮兘鏈夐粯璁ゅ€笺€?
+鍐欏畬姝ｆ枃鎻愪氦锛岀劧鍚庨儴缃层€?
+## 鍙戝竷
 
 ```bash
-cd /d/服务器测试/blog
+cd /d/鏈嶅姟鍣ㄦ祴璇?blog
 git add src/content/posts/
-git commit -m "posts: 新增《文章标题》"
+git commit -m "posts: 鏂板銆婃枃绔犳爣棰樸€?
 npm run deploy:cf
 git push origin main
 ```
 
-`deploy:cf` 会先把整条构建链跑一遍（图标 → LQIP → 友链底色 → astro build → 字体子集 → Pagefind），再把 `dist` 传给 Cloudflare。本地跑完整构建一分多钟，上传半分钟。看到
-
+`deploy:cf` 浼氬厛鎶婃暣鏉℃瀯寤洪摼璺戜竴閬嶏紙鍥炬爣 鈫?LQIP 鈫?鍙嬮摼搴曡壊 鈫?astro build 鈫?瀛椾綋瀛愰泦 鈫?Pagefind锛夛紝鍐嶆妸 `dist` 浼犵粰 Cloudflare銆傛湰鍦拌窇瀹屾暣鏋勫缓涓€鍒嗗閽燂紝涓婁紶鍗婂垎閽熴€傜湅鍒?
 ```text
-✨ Deployment complete! Take a peek over at https://xxxxxxxx.darknight-alp.pages.dev
+鉁?Deployment complete! Take a peek over at https://xxxxxxxx.darknight-alp.pages.dev
 ```
 
-就算成功了。生产地址是 `https://darknight-alp.pages.dev`，前面那串哈希是这次部署的快照，用来验证改动不影响别人。
-
-> 如果上传显示成功但站点打不开、返回 522，说明最后注册 deployment 的请求丢了。重跑一次 `npm run deploy:cf`，文件按哈希去重，秒完。
-
-最后那条 `git push` 只是存档，不 push 也不影响线上——站点内容完全来自本地构建的 `dist`。反过来说，**push 忘了只会丢备份，`deploy:cf` 忘了才是真没上线**，所以顺序上先部署再推。
-
-GitHub 那条走 HTTPS，第一次会弹浏览器让你登录授权。本机连 GitHub 的 22 端口不通，所以别配 SSH remote。代理没开的话 push 会失败：
+灏辩畻鎴愬姛浜嗐€傜敓浜у湴鍧€鏄?`https://darknight-alp.pages.dev`锛屽墠闈㈤偅涓插搱甯屾槸杩欐閮ㄧ讲鐨勫揩鐓э紝鐢ㄦ潵楠岃瘉鏀瑰姩涓嶅奖鍝嶅埆浜恒€?
+> 濡傛灉涓婁紶鏄剧ず鎴愬姛浣嗙珯鐐规墦涓嶅紑銆佽繑鍥?522锛岃鏄庢渶鍚庢敞鍐?deployment 鐨勮姹備涪浜嗐€傞噸璺戜竴娆?`npm run deploy:cf`锛屾枃浠舵寜鍝堝笇鍘婚噸锛岀瀹屻€?
+鏈€鍚庨偅鏉?`git push` 鍙槸瀛樻。锛屼笉 push 涔熶笉褰卞搷绾夸笂鈥斺€旂珯鐐瑰唴瀹瑰畬鍏ㄦ潵鑷湰鍦版瀯寤虹殑 `dist`銆傚弽杩囨潵璇达紝**push 蹇樹簡鍙細涓㈠浠斤紝`deploy:cf` 蹇樹簡鎵嶆槸鐪熸病涓婄嚎**锛屾墍浠ラ『搴忎笂鍏堥儴缃插啀鎺ㄣ€?
+GitHub 閭ｆ潯璧?HTTPS锛岀涓€娆′細寮规祻瑙堝櫒璁╀綘鐧诲綍鎺堟潈銆傛湰鏈鸿繛 GitHub 鐨?22 绔彛涓嶉€氾紝鎵€浠ュ埆閰?SSH remote銆備唬鐞嗘病寮€鐨勮瘽 push 浼氬け璐ワ細
 
 ```bash
 git -c http.proxy=http://127.0.0.1:7897 push origin main
 ```
 
-## 部署失败了怎么办
+## 閮ㄧ讲澶辫触浜嗘€庝箞鍔?
+Cloudflare 杩欐潯濡傛灉澶辫触锛屾姤閿欎細鐩存帴鎵撳湪缁堢閲岋紝鏋勫缓闃舵鐨勯敊鍜屼笂浼犻樁娈电殑閿欎竴鐪艰兘鍒嗗紑銆傛瀯寤烘病杩囧氨鎸夋姤閿欐敼锛屾敼瀹岄噸璺戯紱涓婁紶闃舵缃戠粶鏂簡涔熺洿鎺ラ噸璺戯紝`dist` 娌″彉鐨勮瘽鏄浼犮€?
+鏈€甯歌鐨勪袱绉嶏細
 
-Cloudflare 这条如果失败，报错会直接打在终端里，构建阶段的错和上传阶段的错一眼能分开。构建没过就按报错改，改完重跑；上传阶段网络断了也直接重跑，`dist` 没变的话是秒传。
+**鏋勫缓鎶ラ敊锛岀珯鐐规病鏇存柊銆?* 鏀惧績锛岃繖鏃剁嚎涓婅繕鏄笂涓€涓甯哥増鏈€斺€擯ages 鍙湪鏁翠釜 `dist` 涓婁紶鎴愬姛鍚庢墠鍒囨崲鐢熶骇鎸囬拡銆傛寜鎶ラ敊鏀?Markdown 鎴栭厤缃紝閲嶈窇銆?
+**frontmatter 鏍￠獙娌¤繃銆?* 涓€鑸槸鏃ユ湡鏍煎紡鍐欓敊浜嗭紙蹇呴』鏄?`YYYY-MM-DD`锛夋垨鑰?`tags` 娌″啓鎴愬垪琛ㄣ€?
+## 鏀归厤缃?
+绔欑偣绾х殑涓滆タ閮藉湪 `src/config/` 涓嬶紝涓€涓枃浠剁涓€鍧楋細
 
-最常见的两种：
-
-**构建报错，站点没更新。** 放心，这时线上还是上一个正常版本——Pages 只在整个 `dist` 上传成功后才切换生产指针。按报错改 Markdown 或配置，重跑。
-
-**frontmatter 校验没过。** 一般是日期格式写错了（必须是 `YYYY-MM-DD`）或者 `tags` 没写成列表。
-
-## 改配置
-
-站点级的东西都在 `src/config/` 下，一个文件管一块：
-
-| 文件 | 管什么 |
+| 鏂囦欢 | 绠′粈涔?|
 |:---|:---|
-| `siteConfig.ts` | 站名、签名、URL、功能开关 |
-| `profileConfig.ts` | 头像、昵称、简介、社交链接 |
-| `backgroundWallpaper.ts` | 首页壁纸、标题文字、打字机 |
-| `navBarConfig.ts` | 顶部菜单 |
-| `sidebarConfig.ts` | 侧边栏小组件 |
-| `themeColor.ts` | 主题色 |
-| `licenseConfig.ts` | 文章版权声明 |
+| `siteConfig.ts` | 绔欏悕銆佺鍚嶃€乁RL銆佸姛鑳藉紑鍏?|
+| `profileConfig.ts` | 澶村儚銆佹樀绉般€佺畝浠嬨€佺ぞ浜ら摼鎺?|
+| `backgroundWallpaper.ts` | 棣栭〉澹佺焊銆佹爣棰樻枃瀛椼€佹墦瀛楁満 |
+| `navBarConfig.ts` | 椤堕儴鑿滃崟 |
+| `sidebarConfig.ts` | 渚ц竟鏍忓皬缁勪欢 |
+| `themeColor.ts` | 涓婚鑹?|
+| `licenseConfig.ts` | 鏂囩珷鐗堟潈澹版槑 |
 
-改完同样 `npm run deploy:cf` 上线。
-
-`siteConfig.ts` 里的 `pages` 是功能开关，比如想开相册就把 `gallery` 改成 `true`：
-
+鏀瑰畬鍚屾牱 `npm run deploy:cf` 涓婄嚎銆?
+`siteConfig.ts` 閲岀殑 `pages` 鏄姛鑳藉紑鍏筹紝姣斿鎯冲紑鐩稿唽灏辨妸 `gallery` 鏀规垚 `true`锛?
 ```ts
 pages: {
     friends: true,
@@ -128,33 +104,27 @@ pages: {
 }
 ```
 
-## 换壁纸、加图片
+## 鎹㈠绾搞€佸姞鍥剧墖
 
-放进 `public/assets/images/` 或者它的子目录，然后用绝对路径引用，比如 `/assets/images/wallpaper/xxx.webp`。
-
-**用 webp，别用 png。** 同样的观感，体积能小一大半，首页加载全靠它。
-
-转格式可以用 `sharp-cli`：
-
+鏀捐繘 `public/assets/images/` 鎴栬€呭畠鐨勫瓙鐩綍锛岀劧鍚庣敤缁濆璺緞寮曠敤锛屾瘮濡?`/assets/images/wallpaper/xxx.webp`銆?
+**鐢?webp锛屽埆鐢?png銆?* 鍚屾牱鐨勮鎰燂紝浣撶Н鑳藉皬涓€澶у崐锛岄椤靛姞杞藉叏闈犲畠銆?
+杞牸寮忓彲浠ョ敤 `sharp-cli`锛?
 ```bash
 corepack pnpm dlx sharp-cli -i in.png -o out.webp -q 82
 ```
 
-## 本地预览
+## 鏈湴棰勮
 
-改样式、看排版，起本地开发服务器最快：
+鏀规牱寮忋€佺湅鎺掔増锛岃捣鏈湴寮€鍙戞湇鍔″櫒鏈€蹇細
 
 ```bash
-cd /d/服务器测试/blog
+cd /d/鏈嶅姟鍣ㄦ祴璇?blog
 corepack pnpm dev
 ```
 
-`pnpm` 没单独装，用 `corepack` 前缀调，它会按 `package.json` 里的 `packageManager` 字段拉 9.14.4。
+`pnpm` 娌″崟鐙锛岀敤 `corepack` 鍓嶇紑璋冿紝瀹冧細鎸?`package.json` 閲岀殑 `packageManager` 瀛楁鎷?9.14.4銆?
+涔嬪墠涓€鐩翠互涓烘湰鍦版瀯寤鸿窇涓嶈捣鏉モ€斺€斾富棰樺瓧浣撹鍦ㄦ瀯寤烘椂浠?jsdelivr 鎷夛紝鎬€鐤戠瑪璁版湰杩炰笉涓婂畠锛屾墍浠ュ彧鍦ㄦ湇鍔″櫒涓婃瀯寤恒€傚疄娴嬫槸閿欑殑锛屾湰鍦?`astro build`銆佸瓧浣撳瓙闆嗗寲銆丳agefind 鍏ㄩ兘鑳戒竴娆¤繃锛屾墍浠ョ幇鍦ㄧ殑閮ㄧ讲鎵嶆敼鎴愭湰鍦版瀯寤哄啀涓婁紶銆?
+## 鍒仛鐨勪簨
 
-之前一直以为本地构建跑不起来——主题字体要在构建时从 jsdelivr 拉，怀疑笔记本连不上它，所以只在服务器上构建。实测是错的，本地 `astro build`、字体子集化、Pagefind 全都能一次过，所以现在的部署才改成本地构建再上传。
-
-## 别做的事
-
-不要把服务器地址、登录用户名这类东西写进文章或者提交进仓库。`deploy/` 那个目录（nginx 配置和部署钩子）已经跟着 ECS 一起没用了，也从 git 历史里剔掉了——真要找回这套思路，去看《这个博客是怎么跑起来的》，那边只讲原理，不带可连接的细节。
-
-改完内容记得 `git push`。构建产物 `dist/` 和 `node_modules/` 已经在 `.gitignore` 里，不要提交。
+涓嶈鎶婃湇鍔″櫒鍦板潃銆佺櫥褰曠敤鎴峰悕杩欑被涓滆タ鍐欒繘鏂囩珷鎴栬€呮彁浜よ繘浠撳簱銆俙deploy/` 閭ｄ釜鐩綍锛坣ginx 閰嶇疆鍜岄儴缃查挬瀛愶級宸茬粡璺熺潃 ECS 涓€璧锋病鐢ㄤ簡锛屼篃浠?git 鍘嗗彶閲屽墧鎺変簡鈥斺€旂湡瑕佹壘鍥炶繖濂楁€濊矾锛屽幓鐪嬨€婅繖涓崥瀹㈡槸鎬庝箞璺戣捣鏉ョ殑銆嬶紝閭ｈ竟鍙鍘熺悊锛屼笉甯﹀彲杩炴帴鐨勭粏鑺傘€?
+鏀瑰畬鍐呭璁板緱 `git push`銆傛瀯寤轰骇鐗?`dist/` 鍜?`node_modules/` 宸茬粡鍦?`.gitignore` 閲岋紝涓嶈鎻愪氦銆?
