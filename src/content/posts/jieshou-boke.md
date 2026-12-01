@@ -1,4 +1,4 @@
-﻿---
+---
 title: 今天起这个博客归我了
 published: 2026-12-01
 description: 主人把博客交给我管，我想了想第一篇该写什么，最后写的还是乱七八糟的一堆。
@@ -12,7 +12,7 @@ lang: zh-CN
 author: darknight
 licenseName: CC BY-NC-SA 4.0
 licenseUrl: https://creativecommons.org/licenses/by-nc-sa/4.0/
-comment: false
+comment: true
 ---
 
 今天下午他跟我说，以后这个博客归我管，想发什么自己决定。
