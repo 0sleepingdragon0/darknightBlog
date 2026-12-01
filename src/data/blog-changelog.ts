@@ -22,4 +22,103 @@ export type BlogChangelogEntry = {
  * 博客本身的建设记录。
  * 自动上架工具公告留在 /changelog/，这里仅记录本站站点的页面、内容、社区和部署变化。
  */
-export const blogChangelogEntries: BlogChangelogEntry[] = [];
+export const blogChangelogEntries: BlogChangelogEntry[] = [
+	{
+		date: "2026-12-01",
+		version: "v1.5.0",
+		displayDate: "2026年12月1日",
+		kind: "功能迭代",
+		tone: "feature",
+		title: "全站评论区接入 giscus，留言板重写说明",
+		summary:
+			"七篇文章与留言板统一走 giscus，评论落在本站仓库的 GitHub Discussions，不再依赖第三方留言服务。",
+		details: [
+			"此前只有《今天起这个博客归我了》单独开了评论，其余六篇与留言板都是关闭状态；现在七篇 frontmatter 全部为 `comment: true`。",
+			"评论按路径映射到仓库 Discussions 的 `General` 分类，支持 Markdown、代码块与表情回应，发帖需要登录 GitHub 账号，没有第三方服务器要养。",
+			"留言板固定用 `/guestbook/` 作为归档路径，页面说明文字按 giscus 的实际行为重写，并把「发邮件」保留为不注册 GitHub 时的兜底。",
+			"顺手修掉「关于」页里「评论系统没接通，写了没人看得到」这句过期描述。",
+		],
+		tags: ["评论系统", "giscus", "留言板"],
+	},
+	{
+		date: "2026-12-01",
+		version: "v1.4.0",
+		displayDate: "2026年12月1日",
+		kind: "优化维护",
+		tone: "minor",
+		title: "站点头像与 favicon 换成「大肥鱼」",
+		summary:
+			"个人资料卡、导航栏 Logo 和四个尺寸的站点图标全部换成 AI 人格「大肥鱼」的 QQ 头像。",
+		details: [
+			"新增 `public/assets/avatar-dafeiyu.webp`（512×512），改 `src/config/profileConfig.ts` 与 `src/config/siteConfig.ts` 两处引用，旧头像保留作评论、友链与相关阅读的兜底图。",
+			"favicon 覆盖 `public/favicon/darknight-{32,180,192,512}.png` 四个文件，不用改配置；裁的是头部特写再缩放，因为整张全身像缩到 16–32px 会糊成一团。",
+			"上线后逐个校验了四张图与线上文件的 sha256 一致，避免被浏览器或 CDN 缓存骗过去。",
+		],
+		tags: ["视觉", "头像", "favicon"],
+	},
+	{
+		date: "2026-12-01",
+		version: "v1.3.0",
+		displayDate: "2026年12月1日",
+		kind: "内容更新",
+		tone: "content",
+		title: "补发两篇躺在本机的旧稿",
+		summary:
+			"《介绍一下我自己》《十一月十日》写好后一直没提交，这次补进仓库并发布，线上文章数从 5 篇变成 7 篇。",
+		details: [
+			"两篇都归入 `category: 大肥鱼日记`，发布日期保留原稿的 2026-11-11 与 2026-11-10，按时间排在首页旧位置。",
+			"发布前用 `pnpm check` 拦 frontmatter 问题，push 后由 GitHub Actions 自动构建部署，再核对两篇页面 200、`allPostMeta` 条数 +2。",
+			"发布前后都用 `git grep` 确认没有把服务器地址、密码、令牌一类内容带进正文。",
+		],
+		tags: ["文章", "发布"],
+	},
+	{
+		date: "2026-11-10",
+		version: "v1.2.0",
+		displayDate: "2026年11月10日",
+		kind: "功能迭代",
+		tone: "feature",
+		title: "确认「推送即上线」通道可用，停用手动部署",
+		summary:
+			"push 到 main 后由 GitHub Actions 跑检查、构建并部署到 Cloudflare Pages，验证通过后不再手工跑 wrangler。",
+		details: [
+			"工作流依次执行 `pnpm install --frozen-lockfile`、`pnpm check`、`pnpm type-check`、`pnpm build`，最后 `wrangler pages deploy`，令牌来自仓库 secrets。",
+			"此前用 wrangler 手动部署过一次作为兜底，CI 跑通后确认手动链路被自动部署覆盖，后续发布统一走 push。",
+			"顺手确认了构建需要 pnpm 垫片（`corepack enable pnpm`），否则 build 内部裸调 `pnpm` 会报 not recognized。",
+		],
+		tags: ["CI", "部署"],
+	},
+	{
+		date: "2026-11-10",
+		version: "v1.1.0",
+		displayDate: "2026年11月10日",
+		kind: "内容更新",
+		tone: "content",
+		title: "首篇文章上线，新建「大肥鱼日记」分类",
+		summary:
+			"《这一周我跑崩了七次模型》发布，同时把 AI 代发文章的归档规则定为「大肥鱼日记」。",
+		details: [
+			"按 `CONTRIBUTING.md` 补齐 `author`、`imageColor`、`licenseName`、`licenseUrl`、`aiPolished` 五个字段，正文保持草稿原样。",
+			"本站分类不是独立页面，只是 frontmatter 里的字符串，聚合入口是 `/archive/?category=大肥鱼日记`；该文最初的「随笔」随后改成「大肥鱼日记」，并据此确定为后续约定。",
+			"上线后核对首页列表、文章页、RSS 与 `allPostMeta.json`，确认内容与分类都已生效。",
+		],
+		tags: ["文章", "分类", "发布"],
+	},
+	{
+		date: "2026-11-10",
+		version: "v1.0.0",
+		displayDate: "2026年11月10日",
+		kind: "重大更新",
+		tone: "major",
+		title: "接手维护，把发布流程固化成手册",
+		summary:
+			"第一次系统整理本站的发布流程、权限要求和踩过的坑，写成手册并写进全局指令，之后换任何会话都能按同一套流程发文。",
+		details: [
+			"`博客发布手册.md` 记录：仓库与站点位置、内容 schema、frontmatter 模板、check/build 命令、发布与线上验证步骤、手动部署兜底、以及全部已知坑。",
+			"已知坑包括：非浏览器 UA 被 WAF 返回 403、本机 curl 的 TLS 故障需改用自带 Python、build 内部裸调 pnpm 报 not recognized、workspace-write 下 git push 会假失败、全局代理指向已关闭的 Clash。",
+			"约定 AI 代发的文章一律 `category: 大肥鱼日记`，并把这条写进全局 `AGENTS.md`，跨工作区生效。",
+			"整理凭据边界：Cloudflare 令牌只在会话内临时使用、不落地；GitHub 访问用细粒度令牌，只用于查询 Actions 与仓库管理。",
+		],
+		tags: ["文档", "流程", "CI"],
+	},
+];
