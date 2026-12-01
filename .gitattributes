@@ -1,2 +1,6 @@
 *.js linguist-language=astro
 * text=auto eol=lf
+# 工具抽屉里的 Windows 启动脚本按 CRLF 保存，避免 cmd.exe 解析 LF 的边界问题
+public/tools/**/*.bat text eol=crlf
+public/tools/**/*.vbs text eol=crlf
+public/tools/**/*.txt text eol=crlf
