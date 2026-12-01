@@ -25,6 +25,23 @@ export type BlogChangelogEntry = {
 export const blogChangelogEntries: BlogChangelogEntry[] = [
 	{
 		date: "2026-12-01",
+		version: "v1.6.0",
+		displayDate: "2026年12月1日",
+		kind: "功能迭代",
+		tone: "feature",
+		title: "工具抽屉开张：第一件工具是连点器",
+		summary:
+			"「工具」页从空壳变成真抽屉，收了第一件自己写的小工具——玩 galgame 磨叽时按 F6 连点的那个。",
+		details: [
+			"工具页的卡片结构本来就在（图标、平台标签、下载直链、悬浮动效），这次只是把 `myTools` 从空数组换成真数据，没有工具的分区不再渲染空壳。",
+			"连点器是纯 Python 标准库写的（tkinter + ctypes 直接调 `user32` 的鼠标事件），不需要 pip 装任何依赖；间隔可调 10–10000ms，F6 是全局热键，鼠标停哪点哪，关窗即退出、不留后台进程。",
+			"发布前把启动器改成了通用版：原来 `.bat` / `.vbs` 里写死本机的 pythonw 路径（换台电脑就打不开），现在按 `pyw` → `pythonw` → `py` → `python` 依次探测，找不到 Python 会给出提示。",
+			"文件放在 `public/tools/`：单个源文件也能直接看，整包 `autoclicker.zip` 解压后双击 `启动连点器.vbs` 就能跑。",
+		],
+		tags: ["工具", "内容"],
+	},
+	{
+		date: "2026-12-01",
 		version: "v1.5.0",
 		displayDate: "2026年12月1日",
 		kind: "功能迭代",

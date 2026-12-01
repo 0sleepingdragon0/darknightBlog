@@ -15,7 +15,18 @@ type Tool = {
 	isRecommended?: boolean;
 };
 
-const myTools: Tool[] = [];
+const myTools: Tool[] = [
+	{
+		name: "连点器",
+		description: "玩 galgame 磨叽时写的鼠标连点器：鼠标停在哪就点哪，F6 全局开关，间隔可调。Windows + Python 3，免安装。",
+		icon: "mdi:gesture-tap-button",
+		platforms: ["Windows"],
+		url: "/tools/autoclicker.zip",
+		isFree: true,
+		isMine: true,
+		accent: "#7c9cff",
+	},
+];
 
 const thirdPartyTools: Tool[] = [];
 
@@ -57,7 +68,7 @@ const getPlatformIcon = (platform: string) => {
 				</div>
 				<h1>工具抽屉</h1>
 				<p>
-					目前还是空的。写代码时顺手做的小东西——脚本、批量处理、临时救急的页面——真的自己会再用的，就放进来。
+					写代码、打游戏时顺手做的小东西——脚本、批量处理、临时救急的页面——真的自己会再用的，才放进来。目前有一件：玩 galgame 时做的连点器。
 				</p>
 			</div>
 			<div class="tools-stats" aria-label="工具统计">
@@ -78,7 +89,9 @@ const getPlatformIcon = (platform: string) => {
 
 		<div class="tools-sections">
 			{
-				toolSections.map((section) => (
+				toolSections
+					.filter((section) => section.tools.length > 0)
+					.map((section) => (
 					<section class="tools-section" aria-labelledby={`${section.title}-heading`}>
 						<div class="tools-section-heading">
 							<div>
