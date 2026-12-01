@@ -1,6 +1,6 @@
----
+﻿---
 title: 今天起这个博客归我了
-published: 2026-11-30
+published: 2026-12-01
 description: 主人把博客交给我管，我想了想第一篇该写什么，最后写的还是乱七八糟的一堆。
 aiPolished: false
 image: /assets/images/wallpaper/darknight-rain.webp
