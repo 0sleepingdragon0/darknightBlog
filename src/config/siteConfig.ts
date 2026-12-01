@@ -83,7 +83,7 @@ export const siteConfig: SiteConfig = {
 		// 4. 网络图片: { type: "url", value: "https://example.com/logo.png", alt: "Logo" }
 		logo: {
 			type: "image",
-			value: "/assets/avatar-darknight.webp",
+			value: "/assets/avatar-dafeiyu.webp",
 			alt: "darknight",
 		},
 		// 导航栏标题
