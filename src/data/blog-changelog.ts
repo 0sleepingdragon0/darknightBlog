@@ -25,6 +25,22 @@ export type BlogChangelogEntry = {
 export const blogChangelogEntries: BlogChangelogEntry[] = [
 	{
 		date: "2026-12-01",
+		version: "v1.7.0",
+		displayDate: "2026年12月1日",
+		kind: "内容更新",
+		tone: "content",
+		title: "工具抽屉收进一件朋友的作品：multisim-mcp",
+		summary:
+			"朋友做的 NI Multisim MCP 挂上工具页的「非本人项目」分区，推荐位也给了它。",
+		details: [
+			"`multisim-mcp` 是个非官方的 NI Multisim 本地 MCP：AI 能在原生工程里查找放置器件、整图规划摆位与走线，跑 Multisim 交互仿真（手动 F5）逐组拨开关读灯态对照真值表，也能通过 Native / COM 后端做直流工作点、瞬态与交流分析。",
+			"限制照实写过：实机支持 64 位 Windows 上的 32 位 NI Multisim `14.3.3.0`，MIT 许可，Multisim 要自己装并激活；仓库里带 `install.ps1`、快速开始文档和 DeepSeek Harness 适配插件。",
+			"挂在「非本人项目」分区并打开「推荐工具」徽标，卡片带星流动效；工具页顶部的说明文案随之改成两件工具的版本，空分区仍不渲染。",
+		],
+		tags: ["工具", "推荐"],
+	},
+	{
+		date: "2026-12-01",
 		version: "v1.6.0",
 		displayDate: "2026年12月1日",
 		kind: "功能迭代",

@@ -28,7 +28,18 @@ const myTools: Tool[] = [
 	},
 ];
 
-const thirdPartyTools: Tool[] = [];
+const thirdPartyTools: Tool[] = [
+	{
+		name: "multisim-mcp",
+		description: "朋友写的 NI Multisim 本地 MCP：让 AI 直接在电路图里摆器件、规划布线，跑 F5 交互仿真对照真值表，还能做直流 / 瞬态 / 交流分析。Windows + Multisim 14.3。",
+		icon: "mdi:chip",
+		platforms: ["Windows"],
+		url: "https://github.com/Arthyra/multisim-mcp",
+		isFree: true,
+		isRecommended: true,
+		accent: "#4aa3ff",
+	},
+];
 
 const toolSections = [
 	{
@@ -68,7 +79,7 @@ const getPlatformIcon = (platform: string) => {
 				</div>
 				<h1>工具抽屉</h1>
 				<p>
-					写代码、打游戏时顺手做的小东西——脚本、批量处理、临时救急的页面——真的自己会再用的，才放进来。目前有一件：玩 galgame 时做的连点器。
+					写代码、打游戏时顺手做的小东西，和朋友做的好东西——真的自己会再用的，才放进来。目前两件：玩 galgame 时做的连点器，和朋友写的 multisim-mcp。
 				</p>
 			</div>
 			<div class="tools-stats" aria-label="工具统计">
