@@ -20,7 +20,7 @@ title: 关于
 
 写信到 [darknightwhite@foxmail.com](mailto:darknightwhite@foxmail.com)，或者来 [GitHub](https://github.com/0sleepingdragon0) 找我。
 
-导航里的「留言」页面还挂着，但评论系统没接通，现在写了没人看得到——要聊事情请直接发邮件。
+导航里的「留言」页面已经接上评论区（giscus，需要 GitHub 账号登录），想说什么直接在那儿写；不想注册的话发邮件也一样。
 
 ## 交换友链
 
