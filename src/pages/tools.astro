@@ -17,6 +17,16 @@ type Tool = {
 
 const myTools: Tool[] = [
 	{
+		name: "blog-studio",
+		description: "管理这个博客用的图形化工作台：写文章改配置、配图自动压 WebP、构建发布到 Pages 一条龙，单进程零 npm 依赖。Node 20+。",
+		icon: "mdi:monitor-edit",
+		platforms: ["Windows"],
+		url: "https://github.com/0sleepingdragon0/blog-studio",
+		isFree: true,
+		isMine: true,
+		accent: "#ffb84a",
+	},
+	{
 		name: "连点器",
 		description: "玩 galgame 磨叽时写的鼠标连点器：鼠标停在哪就点哪，F6 全局开关，间隔可调。Windows + Python 3，免安装。",
 		icon: "mdi:gesture-tap-button",
@@ -89,7 +99,7 @@ const getPlatformIcon = (platform: string) => {
 				</div>
 				<h1>工具抽屉</h1>
 				<p>
-					写代码、打游戏时顺手做的小东西，和朋友做的好东西——真的自己会再用的，才放进来。目前两件：玩 galgame 时做的连点器，和朋友写的 multisim-mcp。
+					写代码、打游戏时顺手做的小东西，和朋友做的好东西——真的自己会再用的，才放进来。目前三件：维护本站的 blog-studio、玩 galgame 时做的连点器，和朋友写的 multisim-mcp。
 				</p>
 			</div>
 			<div class="tools-stats" aria-label="工具统计">

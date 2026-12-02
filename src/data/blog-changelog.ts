@@ -24,6 +24,23 @@ export type BlogChangelogEntry = {
  */
 export const blogChangelogEntries: BlogChangelogEntry[] = [
 	{
+		date: "2026-12-03",
+		version: "v1.8.0",
+		displayDate: "2026年12月3日",
+		kind: "内容更新",
+		tone: "content",
+		title: "工具抽屉再添一件自己的：blog-studio",
+		summary:
+			"日常维护这个站用的图形化工作台也挂上工具页了，写文章、改配置、构建发布都在一个本地页面里。",
+		details: [
+			"`blog-studio` 是给 Astro 博客仓库用的本地可视化工作台：一个 Node 进程 + 原生前端，本身零 npm 依赖、不用 `npm install`，默认只监听 `127.0.0.1:4324`，单人本地工具不对外暴露。",
+			"覆盖四类活：文章的增删改与转正下架、配图上传自动压成 WebP、站点配置（站点信息、壁纸、音乐、友链、工具页、更新日志）的表单化编辑，以及 git 按文件勾选提交 + 完整构建 + Pages 部署 / 历史回滚 / IndexNow 推送 / 收录体检。",
+			"运行前提照实写：Node 20+、需要一个已装依赖的同主题 Astro 仓库（构建会直接 spawn 仓库里的 astro / pagefind / wrangler）、部署需 `wrangler` 登录；Windows 实测，macOS / Linux 未验证。",
+			"工具里没有写死任何人的博客路径，首次启动进 `/setup` 选仓库，配置存在 `blog-studio.local.json`（已 gitignore）。放在「本人项目」分区，和连点器作伴。",
+		],
+		tags: ["工具", "内容", "部署"],
+	},
+	{
 		date: "2026-12-01",
 		version: "v1.7.0",
 		displayDate: "2026年12月1日",
