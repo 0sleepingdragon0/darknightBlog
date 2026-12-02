@@ -422,7 +422,9 @@ const hasMultipleImages =
     class="z-50 pointer-events-none relative transition-all duration-700 mx-auto"
     class:list={[
         stickyNavbar ? "h-18 fixed top-0 left-0 right-0 z-80" : "",
-        isHomePageCheck ? "home-intro-navbar-boot" : "",
+        // 只有真的会渲染开屏动画时才先藏起导航栏，否则引导用的 boot 类没有
+        // 任何脚本会摘掉，首页顶部导航会永远停在 opacity:0（刷新后"消失"）。
+        isHomePageCheck && showPortfolioIntro ? "home-intro-navbar-boot" : "",
         navbarWidthFull ? "" : "w-full xl:w-[92vw] max-w-(--page-width) px-0 md:px-4",
     ]}
 >

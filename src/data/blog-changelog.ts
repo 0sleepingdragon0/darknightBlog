@@ -25,6 +25,23 @@ export type BlogChangelogEntry = {
 export const blogChangelogEntries: BlogChangelogEntry[] = [
 	{
 		date: "2026-12-03",
+		version: "v1.8.1",
+		displayDate: "2026年12月3日",
+		kind: "问题修复",
+		tone: "fix",
+		title: "修复首页顶部导航刷新后消失",
+		summary:
+			"首页只要刷新或直接打开，最上面那条导航就会整条不见，鼠标移上去还点得到——现在它稳定停在该在的位置了。",
+		details: [
+			"现象：打开首页时顶栏（主页、文章、友链、留言…）整条不可见，但元素其实还在原位，只是 `opacity: 0`，所以盲点还能点到链接。",
+			"原因：开屏动画的角色立绘是空的（`homePortfolioIntroSettings.characters` 为空 ⇒ 不渲染开屏动画），但 `#top-row` 仍然被加上了引导用的 `home-intro-navbar-boot` 类；这个类按 CSS 要求 `opacity: 0` + 上移 130%，而唯一会摘掉它的只有开屏动画脚本——脚本根本没被渲染，于是顶栏永远藏着。",
+			"修法：`home-intro-navbar-boot` 只在真的会渲染开屏动画时才加；同时在开屏脚本里补了一层兜底，页面里找不到 `#home-portfolio-intro` 就主动摘掉残留的该类，兼容浏览器里缓存的旧首页。",
+			"验证：`pnpm check` 0 errors；本地构建后按 1600 / 1024 / 390 三种宽度检查首页首屏与刷新后顶栏，`opacity` 均为 1；文章页、工具页、更新日志页不受影响。",
+		],
+		tags: ["界面", "导航", "修复"],
+	},
+	{
+		date: "2026-12-03",
 		version: "v1.8.0",
 		displayDate: "2026年12月3日",
 		kind: "内容更新",

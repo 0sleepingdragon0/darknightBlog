@@ -12,6 +12,17 @@ export {};
 	let navbarRevealAnimation = null;
 	const introSessionKey = "darknight.home-portfolio-intro-seen.v1";
 	const intro = document.getElementById("home-portfolio-intro");
+
+	// 兼容旧缓存页面：开屏动画没有渲染时（本站没有配角色立绘），#top-row 上
+	// 残留的 home-intro-navbar-boot 没有任何脚本会摘掉，首页顶部导航就会一直
+	// 停在 opacity: 0 —— 表现就是"刷新之后导航栏消失"。
+	const releaseNavbarIfIntroMissing = () => {
+		if (document.getElementById("home-portfolio-intro")) return;
+		document
+			.getElementById("top-row")
+			?.classList.remove("home-intro-navbar-boot");
+	};
+
 	const introEnabledStorageKey =
 		intro?.getAttribute("data-enabled-storage-key") ||
 		"darknight.home-portfolio-intro-enabled.v1";
@@ -445,4 +456,6 @@ export {};
 	bindSwupHooks();
 	window.setTimeout(bindSwupHooks, 500);
 	scheduleSync();
+	releaseNavbarIfIntroMissing();
+	document.addEventListener("astro:page-load", releaseNavbarIfIntroMissing);
 })();
