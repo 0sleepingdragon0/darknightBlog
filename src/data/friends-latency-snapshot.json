@@ -1,6 +1,14 @@
 {
-  "version": 1,
-  "generatedAt": null,
-  "probeLocation": "请运行 pnpm friend-latency 生成探测记录",
-  "results": {}
+	"version": 1,
+	"generatedAt": "2026-12-03T03:36:28.301Z",
+	"probeLocation": "本地探测节点",
+	"results": {
+		"arthyra.cn": {
+			"state": "normal",
+			"milliseconds": 943,
+			"checkedAt": "2026-12-03T03:36:27.353Z",
+			"httpStatus": 200,
+			"failureReason": null
+		}
+	}
 }

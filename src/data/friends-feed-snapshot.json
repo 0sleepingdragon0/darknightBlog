@@ -1,4 +1,50 @@
 {
   "version": 2,
-  "sources": []
+  "sources": [
+    {
+      "friendUrl": "https://arthyra.cn/",
+      "feedUrl": "https://arthyra.cn/rss.xml",
+      "feedUrls": [
+        "https://arthyra.cn/rss.xml"
+      ],
+      "items": [
+        {
+          "title": "算法模板 & Debug 指北",
+          "link": "https://arthyra.cn/posts/acm-templates/",
+          "description": "竞赛 Debug、数据结构、常用算法、动态规划、图论和数学模板。",
+          "publishedAt": "2026-12-03T00:00:00.000Z"
+        },
+        {
+          "title": "在 Arthyra，文章是一条地址，星图和飞船是入口",
+          "link": "https://arthyra.cn/posts/arthyra-content-routes/",
+          "description": "记录同一份内容如何通过静态文章、归档和项目行星抵达。",
+          "publishedAt": "2026-12-03T00:00:00.000Z"
+        },
+        {
+          "title": "同一个文章地址，如何提供两种语言的站内搜索",
+          "link": "https://arthyra.cn/posts/arthyra-search-indexes/",
+          "description": "用公开内容作为唯一输入，分别索引中文正文和英文译文，并让结果回到同一篇文章。",
+          "publishedAt": "2026-12-03T00:00:00.000Z"
+        },
+        {
+          "title": "提交前检查算法模板：最小样例与边界",
+          "link": "https://arthyra.cn/posts/contest-template-checks/",
+          "description": "给二分、单调队列和 Dijkstra 准备一组小测试，先验证前提，再验证实现。",
+          "publishedAt": "2026-12-03T00:00:00.000Z"
+        },
+        {
+          "title": "用 Multisim 的原生仿真核对组合电路真值表",
+          "link": "https://arthyra.cn/posts/multisim-truth-table/",
+          "description": "从同一份可编辑原理图依次切换输入、读取灯态，并记录自动验收的边界。",
+          "publishedAt": "2026-12-03T00:00:00.000Z"
+        },
+        {
+          "title": "联机大厅如何让所有玩家看到同一份回合设置",
+          "link": "https://arthyra.cn/posts/netplay-lobby-rounds/",
+          "description": "从 Mini Battlegrounds Netplay v1.0.0 的大厅规则整理服务端确认与回合边界。",
+          "publishedAt": "2026-12-03T00:00:00.000Z"
+        }
+      ]
+    }
+  ]
 }
