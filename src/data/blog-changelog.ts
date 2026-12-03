@@ -25,6 +25,22 @@ export type BlogChangelogEntry = {
 export const blogChangelogEntries: BlogChangelogEntry[] = [
 	{
 		date: "2026-12-03",
+		version: "v1.8.3",
+		displayDate: "2026年12月3日",
+		kind: "优化维护",
+		tone: "minor",
+		title: "开屏细节打磨：欢迎弹窗让位、去掉横幅大字",
+		summary:
+			"欢迎提示不再盖在开屏动画上，播完才出来；开屏中间那行「鸣潮往复」也按站长要求撤掉，画面更干净。",
+		details: [
+			"欢迎弹窗原先固定 850ms 后弹出。现在首页若检测到开屏动画还在播，就先等 `home-portfolio-intro-complete` 事件（播完或本次跳过都会派发），再延迟 420ms 出现；其它页面行为不变，另有 12 秒兜底避免脚本异常时提示永远不弹。",
+			"开屏舞台上的「鸣潮 / 往复」两个 `<span>` 已删除，中间那条米色横带保留，仍负责把上下两条横幅分开。",
+			"验证：本地按 1600 与 390 两种宽度重放开屏，弹窗在动画期间保持隐藏、动画结束后正常出现；`pnpm check` 与 `pnpm type-check` 均通过。",
+		],
+		tags: ["界面", "开屏动画", "修复"],
+	},
+	{
+		date: "2026-12-03",
 		version: "v1.8.2",
 		displayDate: "2026年12月3日",
 		kind: "功能迭代",

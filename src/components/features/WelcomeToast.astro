@@ -193,6 +193,7 @@ const siteName = profileConfig.name || "本站";
 	class WelcomeToast extends HTMLElement {
 		private showTimer?: number;
 		private closeTimer?: number;
+		private fallbackTimer?: number;
 		private abortController?: AbortController;
 
 		connectedCallback() {
@@ -206,11 +207,44 @@ const siteName = profileConfig.name || "本站";
 			});
 
 			this.showTimer = window.setTimeout(() => this.show(), 850);
+			this.deferUntilHomeIntroDone();
+		}
+
+		/**
+		 * 首页在播开屏立绘时，欢迎提示要等动画播完再出来，否则会盖在开屏画面上。
+		 * 开屏脚本播完（或本次跳过播放）都会派发 home-portfolio-intro-complete；
+		 * 只有首页才渲染 #home-portfolio-intro，其它页面完全不受影响。
+		 */
+		private deferUntilHomeIntroDone() {
+			const intro = document.getElementById("home-portfolio-intro");
+			if (!intro || intro.classList.contains("is-complete")) return;
+
+			if (this.showTimer) {
+				window.clearTimeout(this.showTimer);
+				this.showTimer = undefined;
+			}
+
+			const reveal = () => {
+				window.removeEventListener("home-portfolio-intro-complete", reveal);
+				if (this.fallbackTimer) {
+					window.clearTimeout(this.fallbackTimer);
+					this.fallbackTimer = undefined;
+				}
+				if (this.dataset.state !== "idle") return;
+				this.showTimer = window.setTimeout(() => this.show(), 420);
+			};
+
+			window.addEventListener("home-portfolio-intro-complete", reveal, {
+				once: true,
+			});
+			// 兜底：开屏脚本没加载/报错时也不能把欢迎提示永远压着。
+			this.fallbackTimer = window.setTimeout(reveal, 12000);
 		}
 
 		disconnectedCallback() {
 			if (this.showTimer) window.clearTimeout(this.showTimer);
 			if (this.closeTimer) window.clearTimeout(this.closeTimer);
+			if (this.fallbackTimer) window.clearTimeout(this.fallbackTimer);
 			this.abortController?.abort();
 		}
 
