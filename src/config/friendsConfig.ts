@@ -12,7 +12,7 @@ export const friendsProjects: FriendLink[] = [];
 export const friendsConfig: FriendLink[] = [
 	{
 		title: "Arthyra",
-		imgurl: "https://arthyra.cn/assets/mark-orbit.svg",
+		imgurl: "/assets/images/friends/arthyra.webp",
 		desc: "竞赛算法、学习笔记与项目手记。",
 		siteurl: "https://arthyra.cn/",
 		rss: "https://arthyra.cn/rss.xml",

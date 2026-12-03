@@ -1,9 +1,9 @@
 {
   "version": 1,
   "colors": {
-    "https://arthyra.cn/assets/mark-orbit.svg": {
-      "hue": 199,
-      "saturation": 30
+    "/assets/images/friends/arthyra.webp": {
+      "hue": 202,
+      "saturation": 41
     }
   }
 }
