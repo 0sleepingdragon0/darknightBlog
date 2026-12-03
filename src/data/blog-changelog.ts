@@ -25,6 +25,23 @@ export type BlogChangelogEntry = {
 export const blogChangelogEntries: BlogChangelogEntry[] = [
 	{
 		date: "2026-12-03",
+		version: "v1.8.4",
+		displayDate: "2026年12月3日",
+		kind: "内容更新",
+		tone: "content",
+		title: "友链新增：Arthyra",
+		summary:
+			"友链页迎来第一位朋友——写竞赛算法和学习笔记的 Arthyra（arthyra.cn），头像用了他站上的行星标记。",
+		details: [
+			"`src/config/friendsConfig.ts` 的 `friendsConfig` 不再是空数组：新增站点 https://arthyra.cn/（标题 Arthyra，描述「竞赛算法、学习笔记与项目手记」）。",
+			"RSS 自动探测命中 `/rss.xml`（7 篇文章），朋友圈页面可以直接读到他的更新。",
+			"头像用他站点自带的 `/assets/mark-orbit.svg`——64×64 的行星标记；构建时 `pnpm friend-colors` 会顺带提取主色调，给友链卡片配色。",
+			"卡片支持标签筛选，这条先打上「博客」「算法」两个标签。",
+		],
+		tags: ["友链", "内容"],
+	},
+	{
+		date: "2026-12-03",
 		version: "v1.8.3",
 		displayDate: "2026年12月3日",
 		kind: "优化维护",

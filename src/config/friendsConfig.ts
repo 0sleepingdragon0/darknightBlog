@@ -9,7 +9,18 @@ export const friendsPageConfig: FriendsPageConfig = {
 };
 
 export const friendsProjects: FriendLink[] = [];
-export const friendsConfig: FriendLink[] = [];
+export const friendsConfig: FriendLink[] = [
+	{
+		title: "Arthyra",
+		imgurl: "https://arthyra.cn/assets/mark-orbit.svg",
+		desc: "竞赛算法、学习笔记与项目手记。",
+		siteurl: "https://arthyra.cn/",
+		rss: "https://arthyra.cn/rss.xml",
+		tags: ["博客", "算法"],
+		weight: 10,
+		enabled: true,
+	},
+];
 
 export const getEnabledFriends = (): FriendLink[] => {
 	const friends = friendsConfig.filter((friend) => friend.enabled);
