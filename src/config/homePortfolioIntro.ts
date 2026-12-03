@@ -8,6 +8,22 @@
  * `public/assets/images/home-intro/` 下；背景图按桌面/移动端拆成上下横幅。
  * 换成自己的图时保持同样的文件名/宽高比即可，不需要改组件。
  */
+
+/** 开屏动画的一条横向背景（桌面与移动端各有一组上下横幅）。 */
+export type HomePortfolioIntroBanner = {
+	id: string;
+	label: string;
+	src: string;
+};
+
+/** 开屏动画可选的角色立绘。 */
+export type HomePortfolioIntroCharacter = {
+	id: string;
+	label: string;
+	src: string;
+	thumbnail: string;
+};
+
 export const homePortfolioIntroSettings = {
 	enabledStorageKey: "darknight.home-portfolio-intro-enabled.v1",
 	characterStorageKey: "darknight.home-portfolio-intro-character.v1",
@@ -27,14 +43,14 @@ export const homePortfolioIntroSettings = {
 					label: "绯雪·雪夜",
 					src: "/assets/images/home-intro/banner-top.webp",
 				},
-			],
+			] as HomePortfolioIntroBanner[],
 			bottom: [
 				{
 					id: "feixue-snow",
 					label: "绯雪·雪夜",
 					src: "/assets/images/home-intro/banner-bottom.webp",
 				},
-			],
+			] as HomePortfolioIntroBanner[],
 		},
 		mobile: {
 			top: [
@@ -43,14 +59,14 @@ export const homePortfolioIntroSettings = {
 					label: "绯雪·雪夜",
 					src: "/assets/images/home-intro/banner-mobile-top.webp",
 				},
-			],
+			] as HomePortfolioIntroBanner[],
 			bottom: [
 				{
 					id: "feixue-snow",
 					label: "绯雪·雪夜",
 					src: "/assets/images/home-intro/banner-mobile-bottom.webp",
 				},
-			],
+			] as HomePortfolioIntroBanner[],
 		},
 	},
 	characters: [
@@ -66,11 +82,8 @@ export const homePortfolioIntroSettings = {
 			src: "/assets/images/home-intro/character-feixue-gown.webp",
 			thumbnail: "/assets/images/home-intro/character-feixue-gown.webp",
 		},
-	],
+	] as HomePortfolioIntroCharacter[],
 };
-
-export type HomePortfolioIntroCharacter =
-	(typeof homePortfolioIntroSettings.characters)[number];
 
 export const homePortfolioIntroCharacterIds: readonly string[] =
 	homePortfolioIntroSettings.characters.map((character) => character.id);
