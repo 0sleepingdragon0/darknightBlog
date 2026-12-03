@@ -25,6 +25,24 @@ export type BlogChangelogEntry = {
 export const blogChangelogEntries: BlogChangelogEntry[] = [
 	{
 		date: "2026-12-03",
+		version: "v1.8.2",
+		displayDate: "2026年12月3日",
+		kind: "功能迭代",
+		tone: "feature",
+		title: "首页开屏立绘：绯雪登场",
+		summary:
+			"打开首页先看一段开屏动画：雪夜、拔刀的绯雪，还有「鸣潮往复」四个字，播完自动滑进博客。",
+		details: [
+			"素材来自站长给的三张图：透明底立绘《绯雪(拔刀)》、带装饰边的《绯雪(红袍礼服)》、雪夜场景《绯雪(拭刀)》；裁掉多余透明边、统一压成 WebP，放在 `public/assets/images/home-intro/` 下。",
+			"场景图按主题需要的比例拆成桌面上下两条横幅（2645×594 与 2083×755）和移动端两条（824×687），桌面和手机各用各的裁切，避免手机端把人物裁掉。",
+			"配置在 `src/config/homePortfolioIntro.ts`：默认角色 `character-feixue`（拔刀），另一个可选角色是红袍礼服；`defaultEnabled: true`，访客仍可在设置里关掉开屏动画（只存 localStorage，不影响别人）。",
+			"顺带的好处：`characters` 不再是空数组，「导航被藏起来」那个引导类现在只在真的渲染开屏动画时才加，前后逻辑终于对上了。",
+			"验证：`pnpm check` 0 errors；本地按 1600 / 1024 / 390 三种宽度检查——开屏能正常播放、立绘与横幅都加载出来、播完顶栏正常出现。",
+		],
+		tags: ["界面", "开屏动画", "内容"],
+	},
+	{
+		date: "2026-12-03",
 		version: "v1.8.1",
 		displayDate: "2026年12月3日",
 		kind: "问题修复",

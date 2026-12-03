@@ -4,36 +4,69 @@
  * 这些值只保存在访客自己的浏览器里，不会改变站点构建配置；这样每个人
  * 都可以选择是否播放开屏动画，以及自己喜欢的角色。
  *
- * 本站没有使用第三方角色立绘，characters / banners 留空即等于关闭开屏动画。
- * 想开启：把原创立绘放到 public/assets/images/home-intro/ 下，再往下面数组里填。
+ * 本站素材：角色立绘与背景图由站长提供（绯雪），放在
+ * `public/assets/images/home-intro/` 下；背景图按桌面/移动端拆成上下横幅。
+ * 换成自己的图时保持同样的文件名/宽高比即可，不需要改组件。
  */
 export const homePortfolioIntroSettings = {
 	enabledStorageKey: "darknight.home-portfolio-intro-enabled.v1",
 	characterStorageKey: "darknight.home-portfolio-intro-character.v1",
 	topBannerStorageKey: "darknight.home-portfolio-intro-top-banner.v1",
 	bottomBannerStorageKey: "darknight.home-portfolio-intro-bottom-banner.v1",
-	defaultEnabled: false,
-	defaultCharacterId: "",
-	defaultTopBannerId: "",
-	defaultBottomBannerId: "",
-	defaultMobileTopBannerId: "",
-	defaultMobileBottomBannerId: "",
+	defaultEnabled: true,
+	defaultCharacterId: "character-feixue",
+	defaultTopBannerId: "feixue-snow",
+	defaultBottomBannerId: "feixue-snow",
+	defaultMobileTopBannerId: "feixue-snow",
+	defaultMobileBottomBannerId: "feixue-snow",
 	banners: {
 		desktop: {
-			top: [] as { id: string; label: string; src: string }[],
-			bottom: [] as { id: string; label: string; src: string }[],
+			top: [
+				{
+					id: "feixue-snow",
+					label: "绯雪·雪夜",
+					src: "/assets/images/home-intro/banner-top.webp",
+				},
+			],
+			bottom: [
+				{
+					id: "feixue-snow",
+					label: "绯雪·雪夜",
+					src: "/assets/images/home-intro/banner-bottom.webp",
+				},
+			],
 		},
 		mobile: {
-			top: [] as { id: string; label: string; src: string }[],
-			bottom: [] as { id: string; label: string; src: string }[],
+			top: [
+				{
+					id: "feixue-snow",
+					label: "绯雪·雪夜",
+					src: "/assets/images/home-intro/banner-mobile-top.webp",
+				},
+			],
+			bottom: [
+				{
+					id: "feixue-snow",
+					label: "绯雪·雪夜",
+					src: "/assets/images/home-intro/banner-mobile-bottom.webp",
+				},
+			],
 		},
 	},
-	characters: [] as {
-		id: string;
-		label: string;
-		src: string;
-		thumbnail: string;
-	}[],
+	characters: [
+		{
+			id: "character-feixue",
+			label: "绯雪·拔刀",
+			src: "/assets/images/home-intro/character-feixue.webp",
+			thumbnail: "/assets/images/home-intro/character-feixue.webp",
+		},
+		{
+			id: "character-feixue-gown",
+			label: "绯雪·红袍礼服",
+			src: "/assets/images/home-intro/character-feixue-gown.webp",
+			thumbnail: "/assets/images/home-intro/character-feixue-gown.webp",
+		},
+	],
 };
 
 export type HomePortfolioIntroCharacter =
