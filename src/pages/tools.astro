@@ -17,6 +17,17 @@ type Tool = {
 
 const myTools: Tool[] = [
 	{
+		name: "dsh-paper-graph",
+		description:
+			"DSH 插件「论文概念图」：扫目录里的 PDF，用模型从正文抽概念（每个都带逐字原文出处），跨篇归并成一张论文—概念图，能问定义是谁说的、两篇之间怎么绕，还能导出断网可开的星系图 HTML。",
+		icon: "mdi:graph-outline",
+		platforms: ["Windows", "macOS"],
+		url: "https://github.com/0sleepingdragon0/dsh-paper-graph",
+		isFree: true,
+		isMine: true,
+		accent: "#4aa3ff",
+	},
+	{
 		name: "blog-studio",
 		description: "管理这个博客用的图形化工作台：写文章改配置、配图自动压 WebP、构建发布到 Pages 一条龙，单进程零 npm 依赖。Node 20+。",
 		icon: "mdi:monitor-edit",
@@ -99,7 +110,7 @@ const getPlatformIcon = (platform: string) => {
 				</div>
 				<h1>工具抽屉</h1>
 				<p>
-					写代码、打游戏时顺手做的小东西，和朋友做的好东西——真的自己会再用的，才放进来。目前三件：维护本站的 blog-studio、玩 galgame 时做的连点器，和朋友写的 multisim-mcp。
+					写代码、打游戏时顺手做的小东西，和朋友做的好东西——真的自己会再用的，才放进来。目前四件：把论文变成概念图的 dsh-paper-graph、维护本站的 blog-studio、玩 galgame 时做的连点器，和朋友写的 multisim-mcp。
 				</p>
 			</div>
 			<div class="tools-stats" aria-label="工具统计">
