@@ -24,6 +24,22 @@ export type BlogChangelogEntry = {
  */
 export const blogChangelogEntries: BlogChangelogEntry[] = [
 	{
+		date: "2026-12-20",
+		version: "v1.8.5",
+		displayDate: "2026年12月20日",
+		kind: "问题修复",
+		tone: "fix",
+		title: "首页背景换成绯雪《拭刀》立绘",
+		summary:
+			"开屏动画结束后，首页不再是纯黑背景，而是绯雪《拭刀》的雪夜庭院立绘；顺手修掉了普通主题下壁纸被全部隐藏的问题。",
+		details: [
+			"原来的三张壁纸都被 `homepageWallpaper` / `alternateHomepageWallpaper` / `mobileHomepageWallpaper` 引用，被主题当成国庆主题的 original 壁纸；普通主题会把它们全部过滤掉，首页就成了纯黑。",
+			"在 `src/config/backgroundWallpaper.ts` 的桌面端和移动端壁纸数组末尾各追加一张日常壁纸，前面的国庆主题壁纸保持不动。桌面端用 1920×1071 的 `/assets/images/wallpaper/feixue-shidao.webp`，移动端用按人物裁切的 828×1792 竖版 `/assets/images/wallpaper/feixue-shidao-mobile.webp`。",
+			"开屏动画保持不变；开屏结束后，背景层显示新壁纸。",
+		],
+		tags: ["界面", "壁纸", "修复"],
+	},
+	{
 		date: "2026-12-03",
 		version: "v1.8.4",
 		displayDate: "2026年12月3日",

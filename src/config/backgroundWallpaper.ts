@@ -8,13 +8,20 @@ import type { BackgroundWallpaperConfig } from "@/types/backgroundWallpaper";
  * 建议桌面端图片控制在 300KB 以内，移动端更小，否则首屏会变慢。
  */
 const desktopWallpapers = [
+	// 前两张被下面的 homepageWallpaper / alternateHomepageWallpaper 引用，会被国庆主题当作 original 壁纸，
+	// 平时（normal 主题）会隐藏；所以新的日常背景要追加在数组后面。
 	"/assets/images/wallpaper/darknight-night.webp",
 	"/assets/images/wallpaper/darknight-rain.webp",
+	// 绯雪《拭刀》—— 开屏结束后的首页背景
+	"/assets/images/wallpaper/feixue-shidao.webp",
 ];
 
 const mobileWallpapers = [
+	// 前两张同理，属于国庆主题 original 壁纸
 	"/assets/images/wallpaper/darknight-night-mobile.webp",
 	"/assets/images/wallpaper/darknight-night.webp",
+	// 绯雪《拭刀》移动端竖版（按人物裁切）
+	"/assets/images/wallpaper/feixue-shidao-mobile.webp",
 ];
 
 export const homepageWallpaper: string = desktopWallpapers[0];
