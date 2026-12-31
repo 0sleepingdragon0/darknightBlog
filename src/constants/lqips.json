@@ -8,7 +8,6 @@
   "public:assets/images/wallpaper/darknight-night-mobile.webp": "1d31721b31746274c5",
   "public:assets/avatar-dafeiyu.webp": "ceced9c0c2d2aaaec1",
   "public:assets/images/home-intro/character-feixue.webp": "4133336655554d3333",
-  "public:assets/images/home-intro/character-feixue-gown.webp": "81514e9372708f7573",
   "public:assets/images/home-intro/banner-top.webp": "32486a3f52736a84ac",
   "public:assets/images/home-intro/banner-mobile-top.webp": "6370926981a44f5067",
   "public:assets/images/home-intro/banner-mobile-bottom.webp": "6370926981a44f5067",
@@ -17,5 +16,6 @@
   "public:assets/images/posts/paper-graph/export-light.png": "0d11180c1017070a10",
   "public:assets/images/posts/paper-graph/export-dark.png": "0c10180b0f16080b10",
   "public:assets/images/wallpaper/feixue-shidao.webp": "5d6c905b6f9253586f",
-  "public:assets/images/wallpaper/feixue-shidao-mobile.webp": "5a69887285a44f4a5d"
+  "public:assets/images/wallpaper/feixue-shidao-mobile.webp": "5a69887285a44f4a5d",
+  "public:assets/images/home-intro/character-feixue-gown-cutout.webp": "6b5553737170493c39"
 }

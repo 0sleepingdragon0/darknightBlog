@@ -79,8 +79,9 @@ export const homePortfolioIntroSettings = {
 		{
 			id: "character-feixue-gown",
 			label: "绯雪·红袍礼服",
-			src: "/assets/images/home-intro/character-feixue-gown.webp",
-			thumbnail: "/assets/images/home-intro/character-feixue-gown.webp",
+			// 透明抠图版；文件名带 cutout 是为了避开旧图的 7 天浏览器缓存
+			src: "/assets/images/home-intro/character-feixue-gown-cutout.webp",
+			thumbnail: "/assets/images/home-intro/character-feixue-gown-cutout.webp",
 		},
 	] as HomePortfolioIntroCharacter[],
 };
