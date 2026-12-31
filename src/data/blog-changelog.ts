@@ -24,6 +24,22 @@ export type BlogChangelogEntry = {
  */
 export const blogChangelogEntries: BlogChangelogEntry[] = [
 	{
+		date: "2026-12-31",
+		version: "v1.8.6",
+		displayDate: "2026年12月31日",
+		kind: "问题修复",
+		tone: "fix",
+		title: "「绯雪·红袍礼服」开屏立绘去边框抠图",
+		summary:
+			"红袍礼服的开屏立绘去掉了原图自带的金色拱门边框和红色背景，换成透明底人物，跟「拔刀」一样浮在雪夜横幅上。",
+		details: [
+			"原来的素材是一张没有透明通道的整幅立绘（658×1334），边框和背景与人物画在同一张图里；放到开屏的立绘位上就成了一整块不透明的长方形卡片，和「拔刀」的透明效果明显不同。",
+			"用 BiRefNet（birefnet-general-lite）把人物从背景里分割出来，裁掉四周透明留白后得到 602×1083 的透明立绘，以带 alpha 的 WebP 保存并替换了 `public/assets/images/home-intro/character-feixue-gown.webp`（约 147 KB）。",
+			"右侧被原图边缘裁断的发丝做了约 70px 的平滑淡出，避免出现一刀切的硬边。角色 id、文件名和配置都没改，开屏动画的时长和其它交互保持不变。",
+		],
+		tags: ["界面", "开屏动画", "修复"],
+	},
+	{
 		date: "2026-12-20",
 		version: "v1.8.5",
 		displayDate: "2026年12月20日",
